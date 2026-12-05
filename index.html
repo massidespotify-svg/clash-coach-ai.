@@ -1,58 +1,231 @@
-
 <!DOCTYPE html>
+
 <html lang="es">
+
 <head>
+
 <meta charset="UTF-8">
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
+
 <title>Clash Coach AI</title>
+
 <style>
-body{margin:0;background:#101827;color:white;font-family:Arial;text-align:center;padding:24px}
-h1{color:#60a5fa;font-size:30px}
-.card{background:#1e293b;padding:20px;border-radius:16px;margin:18px 0}
-button{background:#2563eb;color:white;border:0;padding:15px;border-radius:12px;font-size:17px;width:100%;margin-top:12px}
-p{line-height:1.6;color:#cbd5e1}
+
+*{box-sizing:border-box}
+
+body{margin:0;padding:20px;background:#101827;color:white;font-family:Arial}
+
+h1{text-align:center;color:#60a5fa}
+
+.card{background:#1e293b;padding:18px;border-radius:15px;margin:15px 0}
+
+p{color:#cbd5e1;line-height:1.5}
+
+label{display:block;margin:12px 0 6px}
+
+select,input{width:100%;padding:13px;border:0;border-radius:9px;background:#334155;color:white;font-size:16px}
+
+button{width:100%;padding:16px;margin-top:18px;background:#2563eb;color:white;border:0;border-radius:12px;font-size:17px;font-weight:bold}
+
+#resultado{line-height:1.6}
+
 </style>
+
 </head>
+
 <body>
+
 <h1>🤖 CLASH COACH AI</h1>
-<p>Tu entrenador inteligente de Clash Royale</p>
+
+<p style="text-align:center">Tu entrenador de Clash Royale</p>
+
 <div class="card">
-<h2>⚔️ Analizador de partidas</h2>
-<p>Analiza la situación de tu partida y recibe consejos estratégicos.</p>
-<label>¿Qué está haciendo tu rival?</label>
+
+<h2>🃏 Tu mazo</h2>
+
+<p>
+
+1. Barril de Esqueletos<br>
+
+2. Mago de Hielo (Evolución)<br>
+
+3. Mortero (Héroe)<br>
+
+4. Cañón de Ruedas (Evolución)<br>
+
+5. Pillos<br>
+
+6. Pandilla de Duendes<br>
+
+7. Barril de Bárbaro<br>
+
+8. Bola de Fuego
+
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>⚔️ Analizar partida</h2>
+
+<label>¿Qué hace el rival?</label>
+
 <select id="rival">
-<option>Atacando por la izquierda</option>
-<option>Atacando por la derecha</option>
-<option>Defendiendo</option>
-<option>Preparando un ataque</option>
+
+<option value="tanque">Ataca con un tanque</option>
+
+<option value="aire">Ataca por el aire</option>
+
+<option value="enjambre">Usa muchas tropas pequeñas</option>
+
+<option value="edificio">Usa edificios</option>
+
+<option value="presion">Me está presionando</option>
+
+<option value="defensa">Está defendiendo</option>
+
 </select>
-<br><br>
-<label>Tu elixir</label>
+
+<label>¿Por qué lado?</label>
+
+<select id="lado">
+
+<option>Izquierda</option>
+
+<option>Derecha</option>
+
+<option>Ambos lados</option>
+
+</select>
+
+<label>Mi elixir (0-10)</label>
+
 <input id="elixir" type="number" min="0" max="10" value="5">
-<button onclick="analizar()">ANALIZAR JUGADA</button>
+
+<label>Mi objetivo</label>
+
+<select id="objetivo">
+
+<option value="defender">Defender</option>
+
+<option value="atacar">Atacar</option>
+
+<option value="contraatacar">Contraatacar</option>
+
+</select>
+
+<button onclick="analizar()">🧠 ANALIZAR JUGADA</button>
+
 </div>
+
 <div class="card">
-<h2>🧠 Recomendación</h2>
-<p id="resultado">Esperando información de la partida...</p>
+
+<h2>🎯 Jugada recomendada</h2>
+
+<div id="resultado">Esperando información...</div>
+
 </div>
+
 <script>
+
 function analizar(){
-let e=Number(document.getElementById('elixir').value);
-let r=document.getElementById('rival').value;
-let consejo;
-if(e<0||e>10||!Number.isInteger(e)){
-consejo="Introduce un elixir válido entre 0 y 10.";
-}else if(e<3){
-consejo="Conserva el elixir y defiende con una carta barata si es necesario.";
-}else if(r.includes("izquierda")){
-consejo="Observa el ataque y utiliza una defensa adecuada en el lado izquierdo.";
-}else if(r.includes("derecha")){
-consejo="Prepara una defensa adecuada en el lado derecho.";
+
+const r=document.getElementById("rival").value;
+
+const l=document.getElementById("lado").value;
+
+const e=Number(document.getElementById("elixir").value);
+
+const o=document.getElementById("objetivo").value;
+
+let carta,consejo,posicion;
+
+if(!Number.isInteger(e)||e<0||e>10){
+
+document.getElementById("resultado").textContent="Introduce un elixir entre 0 y 10.";
+
+return;
+
+}
+
+if(e<3){
+
+carta="Conservar elixir";
+
+consejo="No inicies un ataque caro. Espera y defiende si es necesario.";
+
+posicion="Prepara la defensa en el lado "+l+".";
+
+}else if(r==="aire"){
+
+carta="Mago de Hielo (Evolución)";
+
+consejo="Úsalo para ralentizar las tropas aéreas y proteger tus torres.";
+
+posicion="Detrás de tu torre, en el lado "+l+".";
+
+}else if(r==="tanque"){
+
+carta="Mortero (Héroe) o Cañón de Ruedas (Evolución)";
+
+consejo="Intenta controlar el avance del tanque y separar sus tropas de apoyo.";
+
+posicion="Defiende el lado "+l+".";
+
+}else if(r==="enjambre"){
+
+carta="Barril de Bárbaro o Bola de Fuego";
+
+consejo="Elige según el número, la vida y el valor de las tropas enemigas.";
+
+posicion="Apunta al grupo enemigo en el lado "+l+".";
+
+}else if(r==="edificio"){
+
+carta="Barril de Esqueletos";
+
+consejo="Puede servir para presionar y obligar al rival a gastar elixir.";
+
+posicion="Valora atacar por el lado contrario.";
+
+}else if(r==="presion"){
+
+carta="Pillos o Cañón de Ruedas (Evolución)";
+
+consejo="Defiende sin gastar todo tu elixir.";
+
+posicion="En el lado "+l+".";
+
 }else{
-consejo="Evita gastar demasiado elixir. Busca una oportunidad de contraataque.";
+
+carta="Mortero (Héroe) o Barril de Esqueletos";
+
+consejo="Busca una oportunidad de presión cuando el rival gaste demasiado.";
+
+posicion="Por la línea menos defendida.";
+
 }
-document.getElementById('resultado').textContent=consejo;
+
+if(o==="atacar"&&e>=5)consejo+=" Comprueba primero qué defensas conserva el rival.";
+
+if(o==="contraatacar")consejo+=" Aprovecha las tropas que sobrevivan a tu defensa.";
+
+if(e<=4)consejo+=" Tienes poco elixir: evita comprometerte demasiado.";
+
+document.getElementById("resultado").innerHTML=
+
+"<b>🃏 Carta:</b><br>"+carta+
+
+"<br><br><b>🧠 Consejo:</b><br>"+consejo+
+
+"<br><br><b>📍 Posición:</b><br>"+posicion;
+
 }
+
 </script>
+
 </body>
+
 </html>
