@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clash Coach AI</title>
+<style>
+body{margin:0;background:#101827;color:white;font-family:Arial;text-align:center;padding:24px}
+h1{color:#60a5fa;font-size:30px}
+.card{background:#1e293b;padding:20px;border-radius:16px;margin:18px 0}
+button{background:#2563eb;color:white;border:0;padding:15px;border-radius:12px;font-size:17px;width:100%;margin-top:12px}
+p{line-height:1.6;color:#cbd5e1}
+</style>
+</head>
+<body>
+<h1>🤖 CLASH COACH AI</h1>
+<p>Tu entrenador inteligente de Clash Royale</p>
+<div class="card">
+<h2>⚔️ Analizador de partidas</h2>
+<p>Analiza la situación de tu partida y recibe consejos estratégicos.</p>
+<label>¿Qué está haciendo tu rival?</label>
+<select id="rival">
+<option>Atacando por la izquierda</option>
+<option>Atacando por la derecha</option>
+<option>Defendiendo</option>
+<option>Preparando un ataque</option>
+</select>
+<br><br>
+<label>Tu elixir</label>
+<input id="elixir" type="number" min="0" max="10" value="5">
+<button onclick="analizar()">ANALIZAR JUGADA</button>
+</div>
+<div class="card">
+<h2>🧠 Recomendación</h2>
+<p id="resultado">Esperando información de la partida...</p>
+</div>
+<script>
+function analizar(){
+let e=Number(document.getElementById('elixir').value);
+let r=document.getElementById('rival').value;
+let consejo;
+if(e<0||e>10||!Number.isInteger(e)){
+consejo="Introduce un elixir válido entre 0 y 10.";
+}else if(e<3){
+consejo="Conserva el elixir y defiende con una carta barata si es necesario.";
+}else if(r.includes("izquierda")){
+consejo="Observa el ataque y utiliza una defensa adecuada en el lado izquierdo.";
+}else if(r.includes("derecha")){
+consejo="Prepara una defensa adecuada en el lado derecho.";
+}else{
+consejo="Evita gastar demasiado elixir. Busca una oportunidad de contraataque.";
+}
+document.getElementById('resultado').textContent=consejo;
+}
+</script>
+</body>
+</html>
